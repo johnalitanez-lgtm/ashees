@@ -1,0 +1,204 @@
+// Global state
+let currentExercise = null;
+let currentActivity = null;
+
+// Exercise 2 Functions
+function showExercise2() {
+  const container = document.getElementById('exercise2Activities');
+  const others = document.querySelectorAll('.activities');
+  
+  others.forEach(el => {
+    if (el.id !== 'exercise2Activities') el.style.display = 'none';
+  });
+  
+  if (container.style.display === 'block') {
+    container.style.display = 'none';
+    currentExercise = null;
+  } else {
+    container.style.display = 'block';
+    currentExercise = 'exercise2';
+  }
+  
+  document.getElementById('display2').textContent = 'Select an activity above to see output.';
+}
+
+// Exercise 3 & 4 Functions
+function showExercise34() {
+  const container = document.getElementById('exercise34Activities');
+  const others = document.querySelectorAll('.activities');
+  
+  others.forEach(el => {
+    if (el.id !== 'exercise34Activities') el.style.display = 'none';
+  });
+  
+  if (container.style.display === 'block') {
+    container.style.display = 'none';
+    currentExercise = null;
+  } else {
+    container.style.display = 'block';
+    currentExercise = 'exercise34';
+  }
+  
+  document.getElementById('display34').textContent = 'Select an activity above to see output.';
+}
+
+// Exercise 2 Activities
+function activity1() {
+  document.getElementById('display2').innerHTML = `
+    <div style="font-family: monospace; background: #f6f7f8; padding: 16px; border-radius: 8px; border-left: 4px solid #1877f2;">
+      <strong>✅ JS Output Methods:</strong><br>
+      console.log("Hello World!") → Browser Console<br>
+      alert("Message") → Popup Alert<br>
+      document.write("Text") → Writes to page<br>
+      innerHTML → Updates HTML elements
+    </div>
+  `;
+}
+
+function activity2() {
+  document.getElementById('display2').innerHTML = `
+    <div style="background: #e7f3ff; padding: 20px; border-radius: 12px;">
+      <h4 style="color: #1877f2; margin-bottom: 12px;">📊 Variables Demo</h4>
+      <p><strong>let name = "John";</strong></p>
+      <p><strong>const age = 25;</strong></p>
+      <p><strong>var city = "NYC";</strong></p>
+      <p style="font-size: 14px; color: #65676b; margin-top: 12px;">
+        let → Block scoped, reassignable<br>
+        const → Block scoped, constant<br>
+        var → Function scoped, hoisted
+      </p>
+    </div>
+  `;
+}
+
+function activity3() {
+  document.getElementById('display2').innerHTML = `
+    <div style="text-align: center; padding: 24px;">
+      <h3 style="color: #1877f2;">🧮 Calculator</h3>
+      <input type="number" id="calc1" placeholder="Number 1" style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin: 8px; width: 120px;">
+      <input type="number" id="calc2" placeholder="Number 2" style="padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin: 8px; width: 120px;">
+      <br>
+      <button onclick="calculate()" style="background: #42b883; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; margin: 8px;">Calculate</button>
+      <div id="calcResult" style="font-size: 24px; font-weight: bold; margin-top: 16px; color: #1877f2;"></div>
+    </div>
+  `;
+}
+
+function calculate() {
+  const num1 = parseFloat(document.getElementById('calc1').value);
+  const num2 = parseFloat(document.getElementById('calc2').value);
+  document.getElementById('calcResult').textContent = `Result: ${num1 + num2}`;
+}
+
+function activity4() {
+  const name = prompt("What's your name?");
+  const message = name ? `Hello, ${name}! 👋` : "No name entered.";
+  document.getElementById('display2').innerHTML = `
+    <div style="text-align: center; padding: 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 16px;">
+      <h2 style="margin-bottom: 16px;">🎉 Welcome!</h2>
+      <p style="font-size: 24px; font-weight: 700;">${message}</p>
+    </div>
+  `;
+}
+
+function activity5() {
+  const age = prompt("Enter your age:");
+  const result = age >= 18 ? "✅ Adult" : "👶 Minor";
+  document.getElementById('display2').innerHTML = `
+    <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 24px; border-radius: 12px;">
+      <h4 style="color: #fdcb6e;">📋 Conditional Check</h4>
+      <p style="font-size: 32px; font-weight: bold; margin: 16px 0;">Age ${age}: ${result}</p>
+      <small>if (age >= 18) { adult } else { minor }</small>
+    </div>
+  `;
+}
+
+function activity6() {
+  let output = '';
+  for (let i = 1; i <= 10; i++) {
+    output += `<span style="display: inline-block; background: #1877f2; color: white; padding: 4px 12px; margin: 4px; border-radius: 20px; font-weight: 600;">${i}</span>`;
+  }
+  document.getElementById('display2').innerHTML = `
+    <div style="text-align: center;">
+      <h4 style="color: #1877f2;">🔄 Loop Output (1-10)</h4>
+      <div style="margin: 20px 0;">${output}</div>
+      <p style="color: #65676b;">for (let i = 1; i <= 10; i++)</p>
+    </div>
+  `;
+}
+
+function activity7() {
+  document.getElementById('display2').innerHTML = `
+    <div style="padding: 24px;">
+      <h4 style="color: #1877f2;">🌐 HTML DOM Interaction</h4>
+      <p><strong>document.getElementById()</strong> → Gets element</p>
+      <p><strong>element.innerHTML</strong> → Changes content</p>
+      <p><strong>element.style</strong> → Changes CSS</p>
+      <p><strong>addEventListener()</strong> → Adds click handlers</p>
+      <div style="background: #f0f2f5; padding: 16px; border-radius: 8px; margin-top: 16px; font-family: monospace; font-size: 14px;">
+        element.textContent = "New text";
+      </div>
+    </div>
+  `;
+}
+
+// Exercise 3 Activities
+function darkModeActivity() {
+  toggleDarkMode();
+  document.getElementById('display34').innerHTML = `
+    <div style="text-align: center; padding: 32px;">
+      <div style="font-size: 48px; margin-bottom: 16px;">🌙</div>
+      <h3 style="color: #1877f2;">Dark Mode Toggled!</h3>
+      <p style="color: #65676b;">Used: document.body.classList.toggle('dark-mode')</p>
+    </div>
+  `;
+}
+
+function addListItemActivity() {
+  const item = prompt("Enter new list item:");
+  if (item) {
+    const newItem = document.createElement('li');
+    newItem.textContent = item;
+    newItem.style.cssText = 'padding: 8px 0; border-bottom: 1px solid #e4e6ea; list-style: none;';
+    document.getElementById('display34').appendChild(newItem);
+  }
+}
+
+function removeParagraphActivity() {
+  const p = document.createElement('p');
+  p.textContent = 'This paragraph will be removed in 3 seconds...';
+  p.style.cssText = 'padding: 20px; background: #fed7d7; border-radius: 8px; color: #c53030;';
+  document.getElementById('display34').innerHTML = '';
+  document.getElementById('display34').appendChild(p);
+  
+  setTimeout(() => {
+    p.remove();
+    const msg = document.createElement('div');
+    msg.innerHTML = '<h4 style="color: #38a169;">✅ Paragraph Removed!</h4><p style="color: #65676b;">Used: element.remove()</p>';
+    document.getElementById('display34').appendChild(msg);
+  }, 3000);
+}
+
+function countInputCharsActivity() {
+  document.getElementById('display34').innerHTML = `
+    <div style="max-width: 400px;">
+      <input type="text" id="charInput" placeholder="Type something..." style="width: 100%; padding: 16px; border: 2px solid #e4e6ea; border-radius: 12px; font-size: 16px; margin-bottom: 20px;">
+      <div id="charCount" style="font-size: 32px; font-weight: 700; color: #1877f2; text-align: center;">0 characters</div>
+      <div style="text-align: center; color: #65676b; font-size: 14px;">input.value.length</div>
+    </div>
+  `;
+  
+  document.getElementById('charInput').addEventListener('input', function() {
+    const count = this.value.length;
+    document.getElementById('charCount').textContent = `${count} characters`;
+  });
+}
+
+function simpleCalculatorActivity() {
+  document.getElementById('display34').innerHTML = `
+    <div style="max-width: 300px; margin: 0 auto;">
+      <input type="number" id="num1" placeholder="First number" style="width: 100%; padding: 16px; border: 2px solid #e4e6ea; border-radius: 12px; margin-bottom: 12px;">
+      <input type="number" id="num2" placeholder="Second number" style="width: 100%; padding: 16px; border: 2px solid #e4e6ea; border-radius: 12px; margin-bottom: 20px;">
+      <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+        <button onclick="addNumbers()" style="flex: 1; padding: 16px; background: #42b883; color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">+</button>
+        <button onclick="subtractNumbers()" style="flex: 1; padding: 16px; background: #e53e3e; color: white; border:
