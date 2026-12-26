@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.header, .footer {
+    background-color: #d4fa13;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background-color: #555;
+}
+
+.menu ul li {
+    margin: 0;
+}
+
+.menu ul li a {
+    display: block;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+}
+
+.menu ul li a:hover {
+    background-color: #777;
+}
+
+.main {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.content {
+    flex: 1;
+    padding: 10px;
+}
+
+.sidebar {
+    flex: 0.3;
+    padding: 10px;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+.main-btn {
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: none;
+    background-color: #444;
+    color: white;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.main-btn:hover {
+    background-color: #666;
+}
+
+.activity-btn {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    background-color: #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.activity-btn:hover {
+    background-color: #ccc;
+}
+
+.activity-display {
+    background-color: #eee;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    min-height: 50px;
+}
+
+.dark-mode {
+    background-color: #222;
+    color: #eee;
+}
+
+.dark-mode .header, .dark-mode .footer {
+    background-color: #111;
+}
+
+.dark-mode .main-btn {
+    background-color: #555;
+    color: white;
+}
+
+.dark-mode .activity-btn {
+    background-color: #666;
+    color: white;
+}
+
+.dark-mode .activity-display {
+    background-color: #444;
+    color: #eee;
+}
+
+#toggleAllBtn {
+    background-color: #007BFF;
+    width: 100%;
+}
+
+#toggleAllBtn:hover {
+    background-color: #0056b3;
+}
